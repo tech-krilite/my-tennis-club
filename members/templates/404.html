@@ -1,0 +1,46 @@
+<!-- members/templates/404.html -->
+{% extends "master.html" %}
+
+{% block title %}
+  Page Not Found - My Tennis Club
+{% endblock %}
+
+{% block content %}
+  <style>
+    .error-container {
+      text-align: center;
+      padding: 50px 20px;
+      font-family: Arial, sans-serif;
+    }
+    .error-code {
+      font-size: 100px;
+      color: #e74c3c;
+      margin-bottom: 20px;
+    }
+    .error-message {
+      font-size: 24px;
+      color: #2c3e50;
+      margin-bottom: 30px;
+    }
+    .back-link {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .back-link:hover {
+      background-color: #2980b9;
+    }
+  </style>
+
+  <div class="error-container">
+    <div class="error-code">404</div>
+    <div class="error-message">
+      <h2>Oops! Page Not Found</h2>
+      <p>The page you're looking for doesn't exist in our tennis club.</p>
+    </div>
+    <a href="/" class="back-link">Go Back to Home</a>
+  </div>
+{% endblock %}

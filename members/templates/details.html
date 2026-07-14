@@ -1,0 +1,22 @@
+<!-- members/templates/details.html -->
+{% extends "master.html" %}
+
+{% block title %}
+  Details about {{ mymember.firstname }} {{ mymember.lastname }}
+{% endblock %}
+
+{% block content %}
+  <h1>{{ mymember.firstname }} {{ mymember.lastname }}</h1>
+  
+  {% if mymember.profile_image %}
+    <img src="{{ mymember.profile_image.url }}" alt="{{ mymember.firstname }} {{ mymember.lastname }}" width="200">
+  {% else %}
+    <p>No profile image uploaded.</p>
+  {% endif %}
+  
+  <p>Phone {{ mymember.phone }}</p>
+  <p>Member since: {{ mymember.joined_date }}</p>
+  
+  <p>Back to <a href="/members">Members</a></p>
+  
+{% endblock %}
