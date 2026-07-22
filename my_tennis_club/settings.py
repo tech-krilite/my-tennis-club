@@ -5,12 +5,18 @@ import os
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # For production, use environment variable or generate a secure key
-SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-j!(-_8&2n!06)#duy%js4^ndq4_8*0-&(3m226cjir_ykgdin=')
+SECRET_KEY = os.environ.get(
+    'SECRET_KEY',
+    'django-insecure-local-development-only-change-me'
+)
 
-DEBUG = False
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
 # For production, specify your actual domain/IP
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0']
+ALLOWED_HOSTS = os.environ.get(
+    'ALLOWED_HOSTS',
+    'localhost,127.0.0.1,0.0.0.0'
+).split(',')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -91,3 +97,11 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 # WhiteNoise settings
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+SECURE_HSTS_SECONDS = int(os.environ.get('SECURE_HSTS_SECONDS', '0'))
+
+SECURE_SSL_REDIRECT = os.environ.get('SECURE_SSL_REDIRECT', 'False') == 'True'
+
+SESSION_COOKIE_SECURE = os.environ.get('SESSION_COOKIE_SECURE', 'False') == 'True'
+
+CSRF_COOKIE_SECURE = os.environ.get('CSRF_COOKIE_SECURE', 'False') == 'True'
